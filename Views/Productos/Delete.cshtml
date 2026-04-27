@@ -1,0 +1,27 @@
+﻿@model Primer_parcial.Models.Productos
+
+@{
+    ViewData["Title"] = "Eliminar Producto";
+}
+
+<h1>Eliminar Producto</h1>
+<h3>¿Estás seguro que querés eliminar este producto?</h3>
+<hr />
+<dl class="row">
+    <dt class="col-sm-2">Nombre</dt>
+    <dd class="col-sm-10">@Model.Nombre</dd>
+    <dt class="col-sm-2">Categoría</dt>
+    <dd class="col-sm-10">@Model.Categoria?.Nombre_categoria</dd>
+    <dt class="col-sm-2">Precio</dt>
+    <dd class="col-sm-10">@Model.precio</dd>
+    <dt class="col-sm-2">Marca</dt>
+    <dd class="col-sm-10">@Model.marca</dd>
+    <dt class="col-sm-2">Favorito</dt>
+    <dd class="col-sm-10">@(Model.favorito ? "Sí" : "No")</dd>
+</dl>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <input type="submit" value="Eliminar" class="btn btn-danger" />
+    <a asp-action="Index" class="btn btn-secondary ms-1">Cancelar</a>
+</form>

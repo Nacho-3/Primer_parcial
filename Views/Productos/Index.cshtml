@@ -1,0 +1,55 @@
+﻿@model IEnumerable<Primer_parcial.Models.Productos>
+
+@{
+    ViewData["Title"] = "Listado de Productos";
+    var productos = Model?.ToList() ?? new List<Primer_parcial.Models.Productos>();
+    int total = productos.Count;
+    int favoritos = productos.Count(p => p.favorito);
+}
+
+<h1>Listado de Productos</h1>
+
+<div class="mb-3">
+    <strong>Total de productos:</strong> @total &nbsp;|&nbsp;
+    <strong>Favoritos:</strong> @favoritos
+</div>
+
+@if (total == 0)
+{
+    <div class="alert alert-info">Aún no se cargó ningún producto.</div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Categoría</th>
+                <th>Precio</th>
+                <th>Marca</th>
+                <th>Favorito</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in productos)
+        {
+            <tr>
+                <td>@item.Nombre</td>
+                <td>@item.Categoria?.Nombre_categoria</td>
+                <td>@item.precio</td>
+                <td>@item.marca</td>
+                <td>@(item.favorito ? "Sí" : "No")</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class= "btn btn-dark">Editar</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id" class= "btn btn-dark">Eliminar</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+
+    <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Ver favoritos</a>
+    <p><a asp-action="Create" class="btn btn-primary">Registrar nuevo producto</a></p>
+
+}
